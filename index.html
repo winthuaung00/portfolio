@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Win Thu Aung | Custom WordPress Developer Portfolio</title>
+        <!-- Load Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Load Lucide Icons for aesthetic vectors -->
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <style>
+            /* Custom styles for smoother scrolling and dark mode base */
+            :root {
+                --primary-color: #3b82f6; /* Blue-500 */
+            }
+            body {
+                font-family: "Inter", sans-serif;
+                background-color: #0f172a; /* Slate-900 */
+                color: #e2e8f0; /* Slate-200 */
+            }
+            /* Custom hover effect for buttons */
+            .btn-primary {
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            .btn-primary:hover {
+                box-shadow: 0 8px 10px rgba(59, 130, 246, 0.5);
+                transform: translateY(-2px);
+            }
+            /* Custom message box styling (instead of alert) */
+            #message-box {
+                position: fixed;
+                top: 1rem;
+                right: 1rem;
+                z-index: 50;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.5s ease, visibility 0.5s ease;
+            }
+            #message-box.visible {
+                opacity: 1;
+                visibility: visible;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Message Box (Used instead of alert/confirm) -->
+        <div
+            id="message-box"
+            class="p-4 rounded-lg bg-green-500 text-white shadow-xl max-w-sm"
+        >
+            <div id="message-box-content"></div>
+        </div>
+
+        <!-- Header & Navigation -->
+        <header
+            class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-sm shadow-lg border-b border-slate-800"
+        >
+            <div
+                class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center"
+            >
+                <a
+                    href="#home"
+                    class="text-2xl font-extrabold tracking-tight text-white hover:text-blue-400 transition"
+                >
+                    Win Thu Aung <span class="text-blue-500"> . portfolio</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8 font-medium">
+                    <a href="#home" class="hover:text-blue-400 transition"
+                        >Home</a
+                    >
+                    <a href="#skills" class="hover:text-blue-400 transition"
+                        >Skills</a
+                    >
+                    <a href="#projects" class="hover:text-blue-400 transition"
+                        >Projects</a
+                    >
+                    <a href="#contact" class="hover:text-blue-400 transition"
+                        >Contact</a
+                    >
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button
+                    id="mobile-menu-button"
+                    class="md:hidden p-2 rounded-lg text-blue-400 hover:bg-slate-700 transition"
+                    aria-label="Toggle Menu"
+                >
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu (Hidden by default) -->
+            <nav
+                id="mobile-menu"
+                class="hidden md:hidden bg-slate-800/90 border-t border-slate-700"
+            >
+                <a
+                    href="#home"
+                    class="block py-3 px-4 text-center hover:bg-slate-700 transition border-b border-slate-700"
+                    >Home</a
+                >
+                <a
+                    href="#skills"
+                    class="block py-3 px-4 text-center hover:bg-slate-700 transition border-b border-slate-700"
+                    >Skills</a
+                >
+                <a
+                    href="#projects"
+                    class="block py-3 px-4 text-center hover:bg-slate-700 transition border-b border-slate-700"
+                    >Projects</a
+                >
+                <a
+                    href="#contact"
+                    class="block py-3 px-4 text-center hover:bg-slate-700 transition"
+                    >Contact</a
+                >
+            </nav>
+        </header>
+
+        <main>
+            <!-- 1. Hero Section -->
+            <section
+                id="home"
+                class="py-20 lg:py-32 bg-slate-900 border-b border-slate-800"
+            >
+                <div
+                    class="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between"
+                >
+                    <!-- Text Content -->
+                    <div
+                        class="md:w-7/12 lg:w-3/5 text-center md:text-left mb-10 md:mb-0"
+                    >
+                        <p class="text-blue-400 text-lg font-semibold mb-3">
+                            Custom WordPress & Headless Development
+                        </p>
+                        <h1
+                            class="text-5xl lg:text-7xl font-extrabold leading-tight text-white mb-6"
+                        >
+                            Building Scalable, Performance-First
+                            <span class="text-blue-500">WP Solutions</span>.
+                        </h1>
+                        <p
+                            class="text-xl text-slate-400 mb-8 max-w-xl mx-auto md:mx-0"
+                        >
+                            I specialize in bespoke Gutenberg blocks, custom
+                            plugin architecture, and performance optimization
+                            for high-traffic sites.
+                        </p>
+                        <a
+                            href="#projects"
+                            class="inline-block py-3 px-8 text-lg font-bold rounded-full bg-blue-600 text-white btn-primary hover:bg-blue-700"
+                        >
+                            View My Work
+                        </a>
+                        <a
+                            href="#contact"
+                            class="inline-block py-3 px-8 text-lg font-bold rounded-full ml-4 border border-blue-600 text-blue-400 hover:bg-blue-600/20 transition"
+                        >
+                            Get In Touch
+                        </a>
+                    </div>
+
+                    <!-- Image Placeholder -->
+                    <div class="md:w-5/12 lg:w-2/5 flex justify-center">
+                        <div
+                            class="w-64 h-64 lg:w-80 lg:h-80 bg-slate-800 rounded-full flex items-center justify-center border-4 border-blue-500 shadow-2xl shadow-blue-500/30"
+                        >
+                            <!-- Placeholder for a professional profile image -->
+                            <i
+                                data-lucide="user"
+                                class="w-24 h-24 text-blue-500"
+                            ></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Skills & Expertise -->
+            <section id="skills" class="py-20 lg:py-28">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-center mb-4">
+                        My Core Expertise
+                    </h2>
+                    <p
+                        class="text-xl text-slate-400 text-center mb-16 max-w-3xl mx-auto"
+                    >
+                        A deep dive into the technologies and platforms I use to
+                        deliver enterprise-grade WordPress experiences.
+                    </p>
+
+                    <!-- Skills Grid -->
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+                    >
+                        <!-- Skill Card 1: Custom Development -->
+                        <div
+                            class="bg-slate-800 p-8 rounded-xl shadow-lg hover:shadow-blue-500/30 transition duration-300 border border-slate-700"
+                        >
+                            <i
+                                data-lucide="code"
+                                class="w-10 h-10 text-blue-500 mb-4"
+                            ></i>
+                            <h3 class="text-2xl font-semibold mb-3 text-white">
+                                Custom Plugins & Themes
+                            </h3>
+                            <p class="text-slate-400">
+                                Developing clean, secure, and object-oriented
+                                PHP plugins and tailor-made themes from scratch
+                                (no bloated page builders).
+                            </p>
+                        </div>
+
+                        <!-- Skill Card 2: Headless & REST API -->
+                        <div
+                            class="bg-slate-800 p-8 rounded-xl shadow-lg hover:shadow-blue-500/30 transition duration-300 border border-slate-700"
+                        >
+                            <i
+                                data-lucide="globe"
+                                class="w-10 h-10 text-green-500 mb-4"
+                            ></i>
+                            <h3 class="text-2xl font-semibold mb-3 text-white">
+                                Headless & API Integration
+                            </h3>
+                            <p class="text-slate-400">
+                                Expertise in decoupling WordPress using the REST
+                                API or GraphQL to power front-ends built with
+                                React (Gatsby/Next.js).
+                            </p>
+                        </div>
+
+                        <!-- Skill Card 3: Gutenberg & ACF -->
+                        <div
+                            class="bg-slate-800 p-8 rounded-xl shadow-lg hover:shadow-blue-500/30 transition duration-300 border border-slate-700"
+                        >
+                            <i
+                                data-lucide="layout-grid"
+                                class="w-10 h-10 text-yellow-500 mb-4"
+                            ></i>
+                            <h3 class="text-2xl font-semibold mb-3 text-white">
+                                Gutenberg & Block Editor
+                            </h3>
+                            <p class="text-slate-400">
+                                React-based custom Gutenberg block development
+                                and leveraging Advanced Custom Fields (ACF) for
+                                flexible content models.
+                            </p>
+                        </div>
+
+                        <!-- Skill Card 4: Performance & Caching -->
+                        <div
+                            class="bg-slate-800 p-8 rounded-xl shadow-lg hover:shadow-blue-500/30 transition duration-300 border border-slate-700"
+                        >
+                            <i
+                                data-lucide="zap"
+                                class="w-10 h-10 text-red-500 mb-4"
+                            ></i>
+                            <h3 class="text-2xl font-semibold mb-3 text-white">
+                                Optimization & Scaling
+                            </h3>
+                            <p class="text-slate-400">
+                                Optimizing databases, managing object caching,
+                                and achieving 90+ scores on Google PageSpeed
+                                Insights.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Technical Stack Logos (Mock) -->
+                    <div class="mt-16 pt-16 border-t border-slate-800">
+                        <h3
+                            class="text-2xl font-semibold text-center mb-6 text-slate-300"
+                        >
+                            My Stack
+                        </h3>
+                        <div
+                            class="flex flex-wrap justify-center items-center gap-x-12 gap-y-6 opacity-70"
+                        >
+                            <span class="text-4xl text-white font-bold"
+                                >PHP</span
+                            >
+                            <span class="text-4xl text-blue-400 font-bold"
+                                >React</span
+                            >
+                            <span class="text-4xl text-yellow-400 font-bold"
+                                >JS</span
+                            >
+                            <span class="text-4xl text-white font-bold"
+                                >SQL</span
+                            >
+                            <span class="text-4xl text-green-400 font-bold"
+                                >Git</span
+                            >
+                            <span class="text-4xl text-red-400 font-bold"
+                                >Woo</span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Projects Section -->
+            <section
+                id="projects"
+                class="py-20 lg:py-28 bg-slate-900 border-t border-b border-slate-800"
+            >
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-center mb-4">
+                        Featured Projects
+                    </h2>
+                    <p
+                        class="text-xl text-slate-400 text-center mb-16 max-w-3xl mx-auto"
+                    >
+                        Highlights of recent projects demonstrating custom
+                        solutions, complex integrations, and performance focus.
+                    </p>
+
+                    <!-- Projects Grid -->
+                    <div
+                        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"
+                    >
+                        <!-- Project Card 1: Bayin Food -->
+                        <div
+                            class="bg-slate-800 rounded-xl overflow-hidden shadow-xl hover:shadow-blue-500/40 transition duration-300 transform hover:scale-[1.01] border border-slate-700"
+                        >
+                            <div
+                                class="h-48 bg-slate-700 flex items-center justify-center text-white text-xl font-bold px-4 text-center"
+                            >
+                                Bayin Food
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold text-white mb-2">
+                                    bayinfood.com
+                                </h3>
+                                <p class="text-slate-400 mb-4">
+                                    Developed a multilingual corporate website
+                                    for an international noodle exporter,
+                                    highlighting certifications, production
+                                    capabilities, and global
+                                    distribution—optimized for B2B inquiries and
+                                    brand credibility.
+                                </p>
+                                <div class="flex flex-wrap gap-2 text-sm">
+                                    <span
+                                        class="bg-blue-600/30 text-blue-300 px-3 py-1 rounded-full"
+                                        >WordPress</span
+                                    >
+                                    <span
+                                        class="bg-blue-600/30 text-blue-300 px-3 py-1 rounded-full"
+                                        >WPML</span
+                                    >
+                                    <span
+                                        class="bg-blue-600/30 text-blue-300 px-3 py-1 rounded-full"
+                                        >Custom Post Types</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project Card 2: Yum Yum Myanmar -->
+                        <div
+                            class="bg-slate-800 rounded-xl overflow-hidden shadow-xl hover:shadow-blue-500/40 transition duration-300 transform hover:scale-[1.01] border border-slate-700"
+                        >
+                            <div
+                                class="h-48 bg-slate-700 flex items-center justify-center text-white text-xl font-bold px-4 text-center"
+                            >
+                                Yum Yum Myanmar
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold text-white mb-2">
+                                    yumyummyanmar.com
+                                </h3>
+                                <p class="text-slate-400 mb-4">
+                                    Built a responsive product showcase site
+                                    featuring wheat noodle varieties,
+                                    manufacturing process, and quality
+                                    standards—designed to support retail
+                                    partnerships and local market presence.
+                                </p>
+                                <div class="flex flex-wrap gap-2 text-sm">
+                                    <span
+                                        class="bg-blue-600/30 text-blue-300 px-3 py-1 rounded-full"
+                                        >Elementor Pro</span
+                                    >
+                                    <span
+                                        class="bg-blue-600/30 text-blue-300 px-3 py-1 rounded-full"
+                                        >ACF Pro</span
+                                    >
+                                    <span
+                                        class="bg-blue-600/30 text-blue-300 px-3 py-1 rounded-full"
+                                        >SEO Optimized</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project Card 3: Cho Cho Industry -->
+                        <div
+                            class="bg-slate-800 rounded-xl overflow-hidden shadow-xl hover:shadow-blue-500/40 transition duration-300 transform hover:scale-[1.01] border border-slate-700"
+                        >
+                            <div
+                                class="h-48 bg-slate-700 flex items-center justify-center text-white text-xl font-bold px-4 text-center"
+                            >
+                                Cho Cho Industry
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold text-white mb-2">
+                                    chochoindustry.com
+                                </h3>
+                                <p class="text-slate-400 mb-4">
+                                    Created a clean, high-performance WordPress
+                                    site showcasing traditional rice noodle
+                                    production, food safety compliance, and bulk
+                                    supply capabilities for restaurants and
+                                    distributors.
+                                </p>
+                                <div class="flex flex-wrap gap-2 text-sm">
+                                    <span
+                                        class="bg-blue-600/30 text-blue-300 px-3 py-1 rounded-full"
+                                        >Lightweight Theme</span
+                                    >
+                                    <span
+                                        class="bg-blue-600/30 text-blue-300 px-3 py-1 rounded-full"
+                                        >Custom Blocks</span
+                                    >
+                                    <span
+                                        class="bg-blue-600/30 text-blue-300 px-3 py-1 rounded-full"
+                                        >Fast Loading</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-16">
+                        <a
+                            href="#"
+                            class="inline-block py-3 px-8 text-lg font-bold rounded-full bg-blue-600 text-white btn-primary hover:bg-blue-700"
+                        >
+                            See All Case Studies (Mock Link)
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Contact Section -->
+            <section id="contact" class="py-20 lg:py-28">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-center mb-4">
+                        Ready to Start a Project?
+                    </h2>
+                    <p
+                        class="text-xl text-slate-400 text-center mb-12 max-w-3xl mx-auto"
+                    >
+                        Send me a message about your requirements for custom
+                        development, optimization, or ongoing maintenance.
+                    </p>
+
+                    <div
+                        class="max-w-xl mx-auto bg-slate-800 p-8 md:p-10 rounded-xl shadow-2xl border border-slate-700"
+                    >
+                        <div class="space-y-6 text-center">
+                            <!-- QR Code Image -->
+                            <div
+                                class="bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-700"
+                            >
+                                <h3 class="text-xl font-bold text-white mb-4">
+                                    Let's Connect on WhatsApp
+                                </h3>
+                            </div>
+
+                            <!-- Optional: Add a fallback link -->
+                            <a
+                                href="https://wa.me/+66996292173"
+                                target="_blank"
+                                class="inline-block mt-4 px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition"
+                            >
+                                Open WhatsApp (Fallback)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-900 border-t border-slate-800 mt-12 py-8">
+            <div
+                class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-400"
+            >
+                <p class="mb-4 text-white font-semibold">
+                    WinThuAung | Custom WordPress Development
+                </p>
+                <div class="flex justify-center space-x-6 text-xl">
+                    <a
+                        href="https://www.linkedin.com/in/winthu-aung-635575116/"
+                        class="hover:text-blue-500 transition"
+                        aria-label="LinkedIn"
+                        ><i data-lucide="linkedin"></i
+                    ></a>
+                    <a
+                        href="https://github.com/winthuaung00"
+                        class="hover:text-blue-500 transition"
+                        aria-label="GitHub"
+                        ><i data-lucide="github"></i
+                    ></a>
+                    <a
+                        href="mailto:winthuaung00@.com"
+                        class="hover:text-blue-500 transition"
+                        aria-label="Email"
+                        ><i data-lucide="mail"></i
+                    ></a>
+                </div>
+                <p class="mt-6 text-sm">
+                    &copy; 2025 WinThuAung. All rights reserved.
+                </p>
+            </div>
+        </footer>
+
+        <script>
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // ----------------- UI / Interaction JS -----------------
+
+            /**
+             * Helper function to show a temporary success/error message.
+             * @param {string} message - The message content.
+             * @param {string} type - 'success' or 'error' (modifies background color).
+             */
+            function showMessage(message, type = "success") {
+                const msgBox = document.getElementById("message-box");
+                const msgContent = document.getElementById(
+                    "message-box-content",
+                );
+
+                // Reset classes
+                msgBox.classList.remove("bg-green-500", "bg-red-500");
+
+                if (type === "success") {
+                    msgBox.classList.add("bg-green-500");
+                } else {
+                    msgBox.classList.add("bg-red-500");
+                }
+
+                msgContent.textContent = message;
+                msgBox.classList.add("visible");
+
+                // Hide after 4 seconds
+                setTimeout(() => {
+                    msgBox.classList.remove("visible");
+                }, 4000);
+            }
+
+            // 1. Mobile Menu Toggling
+            const menuButton = document.getElementById("mobile-menu-button");
+            const mobileMenu = document.getElementById("mobile-menu");
+            const navLinks = mobileMenu.querySelectorAll("a");
+
+            menuButton.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+                const icon = menuButton.querySelector("i");
+                // Toggle icon (menu to x, or x to menu)
+                icon.setAttribute(
+                    "data-lucide",
+                    mobileMenu.classList.contains("hidden") ? "menu" : "x",
+                );
+                lucide.createIcons(); // Re-render the icon
+            });
+
+            // Close mobile menu when a link is clicked
+            navLinks.forEach((link) => {
+                link.addEventListener("click", () => {
+                    mobileMenu.classList.add("hidden");
+                    menuButton
+                        .querySelector("i")
+                        .setAttribute("data-lucide", "menu");
+                    lucide.createIcons();
+                });
+            });
+
+            // 2. Contact Form Submission Handling
+            const contactForm = document.getElementById("contact-form");
+            contactForm.addEventListener("submit", function (event) {
+                event.preventDefault(); // Prevent default form submission
+
+                // In a real application, you would send this data to a server endpoint (e.g., a PHP file, or a Firebase Function)
+                // For this demo, we just simulate a successful submission.
+
+                const name = document.getElementById("name").value;
+                const email = document.getElementById("email").value;
+                const message = document.getElementById("message").value;
+
+                console.log("Form Submitted:", { name, email, message });
+
+                // Simulate Network Request Delay
+                setTimeout(() => {
+                    // Display success message
+                    showMessage(
+                        `Thanks for your interest, ${name}! I'll be in touch soon.`,
+                        "success",
+                    );
+
+                    // Clear the form fields
+                    contactForm.reset();
+                }, 500);
+            });
+        </script>
+    </body>
+</html>
